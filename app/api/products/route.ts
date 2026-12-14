@@ -37,7 +37,7 @@ export async function POST(req: Request) {
   try {
     const db = await getDb();
     const seller = await db.collection("users").findOne({ _id: new ObjectId((session.user as any).id) });
-    const whatsapp = String(seller?.whatsapp || "").replace(/\\D/g, "");
+    const whatsapp = String(seller?.whatsapp || "").replace(/\D/g, "");
     if (!whatsapp) return NextResponse.json({ error: "Add your WhatsApp number in Seller Settings before publishing products." }, { status: 400 });
     const b = await req.json();
     const title = String(b.title || "").trim(), description = String(b.description || "").trim();
