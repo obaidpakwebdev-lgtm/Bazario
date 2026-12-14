@@ -23,7 +23,7 @@ export async function PATCH(req: Request, { params }: Context) {
       return NextResponse.json({ error: "Check the product name, description, category, price, stock, and photos." }, { status: 400 });
     const result = await (await getDb()).collection("products").updateOne(
       { _id: new ObjectId(params.id), sellerId: new ObjectId(userId) },
-      { $set: { title, description, category, price, stock, images, updatedAt: new Date(), status: stock > 0 ? "active" : "active" } }
+      { $set: { title, description, category, price, stock, images, updatedAt: new Date(), status: "active" } }
     );
     if (!result.matchedCount) return NextResponse.json({ error: "Listing not found or you do not own it." }, { status: 404 });
     return NextResponse.json({ ok: true });
