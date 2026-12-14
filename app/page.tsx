@@ -45,7 +45,7 @@ export default function Home() {
     <main className="wrap">
       <section className="section" style={{paddingBottom:20}}>
         <div className="section-head"><div><p className="muted" style={{textTransform:"uppercase",letterSpacing:1.5,fontWeight:800,margin:"0 0 7px"}}>Explore the marketplace</p><h2>Shop by category</h2></div></div>
-        <div className="grid" style={{gridTemplateColumns:"repeat(6,minmax(0,1fr))"}}>
+        <div className="category-grid">
           {categories.map((category,index)=><button key={category.name} onClick={()=>{setQuery(category.name);load(category.name)}} style={{border:"1px solid #e7ece8",borderRadius:15,padding:"20px 10px",background:"#fff",cursor:"pointer",textAlign:"center",color:"#24372b"}}>
             <span style={{display:"grid",placeItems:"center",width:48,height:48,borderRadius:15,margin:"0 auto 12px",background:["#e8f6ed","#fff0e8","#eaf2ff","#fcecf3","#fff6df","#f1edff"][index],fontSize:25}}>{category.icon}</span>
             <strong style={{fontSize:13}}>{category.name}</strong>
