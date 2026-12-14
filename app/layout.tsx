@@ -6,7 +6,7 @@ import type { Viewport } from "next";
 
 const siteUrl = "https://bazario-opal.vercel.app";
 
-export const viewport: Viewport = { themeColor: "#10281c", width: "device-width", initialScale: 1, maximumScale: 1, userScalable: false };
+export const viewport: Viewport = { themeColor: "#10281c", width: "device-width", initialScale: 1 };
 
 export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
