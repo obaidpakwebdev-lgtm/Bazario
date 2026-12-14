@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Providers from "@/components/Providers";
+import type { Viewport } from "next";
 
 const siteUrl = "https://bazario-opal.vercel.app";
 
+export const viewport: Viewport = { themeColor: "#10281c", width: "device-width", initialScale: 1, maximumScale: 1, userScalable: false };
+
 export const metadata: Metadata = {
+  manifest: "/manifest.webmanifest",
   metadataBase: new URL(siteUrl),
   title: {
     default: "Bazario | Discover. Shop. Sell.",
