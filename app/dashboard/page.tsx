@@ -53,7 +53,6 @@ export default function Dashboard() {
 
  const activeCount = products.filter(p=>p.status==="active" && p.stock>0).length;
  const outCount = products.filter(p=>p.stock<=0).length;
- const filtered = useMemo(()=>products.filter(p=>(filter==="all" || (filter==="active" ? p.status==="active" && p.stock>0 : p.stock<=0)).filter ? false : true),[products,filter]);
  const visible = useMemo(()=>products.filter(p=>{
   const matchesFilter = filter==="all" || (filter==="active" ? p.status==="active" && p.stock>0 : p.stock<=0);
   const matchesQuery = (p.title+" "+p.category).toLowerCase().includes(query.toLowerCase());
